@@ -2,10 +2,8 @@
 """Builds the dashboard files.
 
 1. dashboard/index.html: one HTML file with Plotly charts.
-2. CSV tables for Power BI / Tableau in dashboard/bi_exports/.
-3. dashboard/POWERBI_BUILD_GUIDE.md: how to build the Power BI report.
-4. dashboard/USER_TODO.md.
-5. Chart images in dashboard/screenshots/.
+2. CSV tables for Power BI in dashboard/bi_exports/.
+3. dashboard/POWERBI_BUILD_GUIDE.md: how to open and build the Power BI report.
 """
 
 import json
@@ -19,9 +17,8 @@ def main():
     metrics_path = base_dir / "reports" / "metrics.json"
     dashboard_dir = base_dir / "dashboard"
     bi_dir = dashboard_dir / "bi_exports"
-    shots_dir = dashboard_dir / "screenshots"
 
-    for d in [dashboard_dir, bi_dir, shots_dir]:
+    for d in [dashboard_dir, bi_dir]:
         d.mkdir(parents=True, exist_ok=True)
 
     with open(metrics_path, "r", encoding="utf-8") as f:
@@ -39,7 +36,7 @@ def main():
     )
 
     # 1. Export Star Schema Dimensions & Facts
-    print("[1/4] Generating Star-Schema BI Exports ...")
+    print("[1/3] Generating Star-Schema BI Exports ...")
 
     # Dim Date
     dates = pd.to_datetime(df["event_date"], errors="coerce").dropna()
@@ -156,7 +153,7 @@ One row in `fact_landslides` represents a discrete, georeferenced landslide or m
 
     # 2. Generate Interactive Multi-Page Plotly Dashboard (index.html)
     print(
-        "[2/4] Generating Interactive Multi-Page HTML Dashboard (dashboard/index.html) ..."
+        "[2/3] Generating Interactive Multi-Page HTML Dashboard (dashboard/index.html) ..."
     )
 
     # Prepare top-country data for JSON embed
@@ -489,7 +486,7 @@ One row in `fact_landslides` represents a discrete, georeferenced landslide or m
     print("      Exported self-contained dashboard/index.html successfully.")
 
     # 3. Generate POWERBI_BUILD_GUIDE.md
-    powerbi_guide = """# Power BI & Tableau Public Build Guide: Geospatial Landslide Risk Intelligence
+    powerbi_guide = """# Power BI Build Guide: Geospatial Landslide Risk Intelligence
 
 ## 0. Configuring the Power BI Project (`DataFolder`)
 When opening `dashboard/pbip/landslide-risk-analytics.pbip` in Power BI Desktop, update the `DataFolder` expression in `dashboard/pbip/landslide-risk-analytics.SemanticModel/definition/expressions.tmdl` (or via **Transform data -> Manage Parameters**) from the placeholder path `C:\\path\\to\\landslide\\dashboard\\bi_exports` to the absolute path of your local `dashboard/bi_exports` directory after running the pipeline (`python scripts/run_pipeline.py` and `python scripts/generate_dashboard_assets.py`).
@@ -553,29 +550,7 @@ CALCULATE(
         powerbi_guide, encoding="utf-8"
     )
 
-    # 4. Generate USER_TODO.md
-    user_todo = """# User Guide: Building the Power BI / Tableau Public Workbook
-
-## Estimated Time: 45–60 Minutes
-
-1. **Open Power BI Desktop / Tableau Public.**
-2. **Load Data:** Click 'Get Data' -> 'Text/CSV' and select all files from `dashboard/bi_exports/`:
-   - `fact_landslides.csv`
-   - `dim_date.csv`
-   - `dim_country.csv`
-   - `dim_trigger.csv`
-   - `dim_category.csv`
-3. **Configure Relationships:** Follow the diagram in `dashboard/bi_exports/data_model.md`. Verify single-direction cross-filtering.
-4. **Create DAX Measures:** Copy and paste the DAX measures from `dashboard/POWERBI_BUILD_GUIDE.md`.
-5. **Assemble Visuals:** Follow the 3-page layout guidelines.
-6. **Capture Screenshots:** Save exported page views to `dashboard/screenshots/` with names:
-   - `pbi_overview_map.png`
-   - `pbi_seasonality_triggers.png`
-   - `pbi_reporting_bias.png`
-"""
-    (dashboard_dir / "USER_TODO.md").write_text(user_todo, encoding="utf-8")
-
-    print("[3/4] Exported POWERBI_BUILD_GUIDE.md and USER_TODO.md successfully.")
+    print("[3/3] Exported POWERBI_BUILD_GUIDE.md successfully.")
     print(
         "\n================================================================================"
     )

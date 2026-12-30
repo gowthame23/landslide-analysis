@@ -18,7 +18,6 @@ data/interim/
 data/validated/
 dashboard/bi_exports/fact_*.csv
 reports/RUN_LOG.md
-dashboard/USER_TODO.md
 
 # IDE and OS files
 .vscode/
@@ -35,3 +34,8 @@ scratch/
 # Documents kept local only
 *.pdf
 *.pptx
+
+# Power BI Desktop's own cache and personal settings (it recreates them)
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+**/.pbi/cache.abf

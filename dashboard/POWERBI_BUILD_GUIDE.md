@@ -1,4 +1,4 @@
-# Power BI & Tableau Public Build Guide: Geospatial Landslide Risk Intelligence
+# Power BI Build Guide: Geospatial Landslide Risk Intelligence
 
 ## 0. Configuring the Power BI Project (`DataFolder`)
 When opening `dashboard/pbip/landslide-risk-analytics.pbip` in Power BI Desktop, update the `DataFolder` expression in `dashboard/pbip/landslide-risk-analytics.SemanticModel/definition/expressions.tmdl` (or via **Transform data -> Manage Parameters**) from the placeholder path `C:\path\to\landslide\dashboard\bi_exports` to the absolute path of your local `dashboard/bi_exports` directory after running the pipeline (`python scripts/run_pipeline.py` and `python scripts/generate_dashboard_assets.py`).

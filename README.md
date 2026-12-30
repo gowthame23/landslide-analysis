@@ -32,7 +32,7 @@ The dashboards open straight from your computer: `dashboard/index.html` and the 
 - **Fills in missing countries** (1,527 of them) by checking which country's border each point falls inside. Tested on rows where the country was known, this was right 99.7% of the time.
 - **Runs statistics:** season patterns (with seasons flipped for the southern half of the world), when the reporting changed over time, and which triggers are deadliest.
 - **Builds a small SQL database** with 5 SQL reports.
-- **Makes dashboards:** an HTML dashboard, two maps, and Power BI and Tableau files.
+- **Makes dashboards:** an HTML dashboard, two maps, and a Power BI report.
 - **Predicts which landslides are deadly** with a random forest, trained on earlier years and tested on later ones.
 
 ## How it's built
@@ -43,7 +43,7 @@ The dashboards open straight from your computer: `dashboard/index.html` and the 
 | Maps | GeoPandas, Shapely, Folium |
 | Models | scikit-learn (random forest, logistic regression) |
 | Database | SQLite and SQL |
-| Dashboards | Plotly, Power BI, Tableau |
+| Dashboards | Plotly, Power BI |
 | Tests | pytest |
 
 ```mermaid
@@ -72,6 +72,15 @@ Each result comes with its catch:
 - **Landslides peak in late July** outside the US, in the monsoon season. *Catch:* about a quarter of the locations are rough.
 - **Deadly events can be predicted for future years.** Trained on data up to 2015 and tested on 2016 to 2017, a random forest scored ROC-AUC 0.84, against 0.57 for a simple rule. *Catch:* events with no death count were left out.
 - **Rain-triggered landslides kill more on average** (3.2 vs 1.2 deaths), but the effect is small. A few disasters, like Kedarnath in 2013, pull the averages up.
+
+## More detail
+
+- [All findings, with numbers](reports/FINDINGS.md)
+- [What each model score means](reports/METRICS.md)
+- [How each step works](docs/METHODS.md)
+- [Data quality report](reports/DATA_QUALITY_REPORT.md)
+- [What each column means](data/data_dictionary.md)
+- [Opening the Power BI report](dashboard/POWERBI_BUILD_GUIDE.md)
 
 ## Run it
 

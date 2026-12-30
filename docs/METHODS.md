@@ -49,6 +49,6 @@ The details behind the [README](../README.md). Every number here comes from the 
 | snowfall / snowmelt | 135 | 1.2% | 492 | 1.6% | 3.64 | 11.1% |
 | monsoon | 129 | 1.2% | 726 | 2.3% | 5.63 | 45.7% |
 
-## 3. Power BI and Tableau files (`dashboard/`)
+## 3. Power BI files (`dashboard/`)
 
 `scripts/run_pipeline.py` and `scripts/generate_dashboard_assets.py` write the CSV tables (`dim_date`, `dim_country`, `dim_trigger`, `dim_category`, and `fact_landslides`, which git ignores) to `dashboard/bi_exports/`. The Power BI project is `dashboard/pbip/landslide-risk-analytics.pbip`. See [`dashboard/POWERBI_BUILD_GUIDE.md`](../dashboard/POWERBI_BUILD_GUIDE.md) to open it.
