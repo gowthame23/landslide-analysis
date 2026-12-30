@@ -1,0 +1,2 @@
+# Everything the landslide analysis needs (pipeline, SQL, notebooks, tests).
+-r requirements-analytics.txt

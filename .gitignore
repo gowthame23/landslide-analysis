@@ -1,0 +1,37 @@
+# Python and virtual environments
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.pytest_tmp/
+*.db
+*.db-shm
+*.db-wal
+*.log
+data/analytical/
+data/interim/
+data/validated/
+dashboard/bi_exports/fact_*.csv
+reports/RUN_LOG.md
+dashboard/USER_TODO.md
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Project generated scratch
+scratch/
+
+# Local session notes (never push)
+/session.md
+
+# Documents kept local only
+*.pdf
+*.pptx
