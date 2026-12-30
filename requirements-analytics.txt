@@ -11,3 +11,6 @@ jinja2==3.1.6
 pytest==9.2.0
 nbconvert==7.17.2
 ipykernel==7.4.0
+# The website (app/) and its tests
+streamlit==1.69.0
+plotly==7.3.0

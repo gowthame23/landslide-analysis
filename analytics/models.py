@@ -17,6 +17,55 @@ from sklearn.metrics import (
 from typing import Dict, Any
 
 
+# Inputs known when a landslide is reported (nothing learned after the event)
+CATEGORICAL_COLS = [
+    "landslide_trigger",
+    "landslide_category",
+    "landslide_size",
+    "landslide_setting",
+    "location_accuracy",
+]
+FEATURE_COLS = CATEGORICAL_COLS + ["is_southern_hemisphere", "event_month"]
+
+
+def prepare_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Clean the model inputs. Missing text columns become "unknown"."""
+    out = df.copy()
+    out["event_date"] = pd.to_datetime(out["event_date"], errors="coerce")
+    for col in CATEGORICAL_COLS:
+        if col not in out.columns:
+            out[col] = "unknown"
+        out[col] = out[col].fillna("unknown").astype(str).str.lower().str.strip()
+    out["event_month"] = out["event_date"].dt.month.fillna(6).astype(int)
+    out["is_southern_hemisphere"] = (out["latitude"] < 0).astype(int)
+    return out
+
+
+def encode_features(df_prepared: pd.DataFrame, columns=None) -> pd.DataFrame:
+    """One-hot encode the inputs. Pass the training columns to encode new data the same way."""
+    if columns is None:
+        return pd.get_dummies(df_prepared[FEATURE_COLS], columns=CATEGORICAL_COLS, drop_first=True)
+    full = pd.get_dummies(df_prepared[FEATURE_COLS], columns=CATEGORICAL_COLS)
+    return full.reindex(columns=columns, fill_value=0)
+
+
+def fit_death_model(df: pd.DataFrame) -> Dict[str, Any]:
+    """Train the random forest on every event with a known death count (used by the website)."""
+    data = prepare_features(df.dropna(subset=["event_date", "latitude", "longitude"]))
+    data = data.dropna(subset=["event_date", "fatality_count"])
+    X = encode_features(data)
+    y = (data["fatality_count"] > 0).astype(int).values
+    rf = RandomForestClassifier(n_estimators=100, max_depth=8, random_state=42)
+    rf.fit(X, y)
+    return {"model": rf, "columns": list(X.columns), "n_rows": int(len(X)), "deadly_share": float(y.mean())}
+
+
+def predict_death_risk(bundle: Dict[str, Any], df: pd.DataFrame) -> np.ndarray:
+    """Chance (0 to 1) that each event killed someone, from a fit_death_model() bundle."""
+    X = encode_features(prepare_features(df), columns=bundle["columns"])
+    return bundle["model"].predict_proba(X)[:, 1]
+
+
 def train_and_evaluate_severity_prediction_model(df: pd.DataFrame) -> Dict[str, Any]:
     """
     Trains a predictive model for 'any fatality' P(fatalities > 0)
@@ -33,44 +82,8 @@ def train_and_evaluate_severity_prediction_model(df: pd.DataFrame) -> Dict[str, 
     df_clean = df_clean.dropna(subset=["fatality_count"])
     df_clean["target_fatal"] = (df_clean["fatality_count"] > 0).astype(int)
 
-    # Feature space (Known at report time only)
-    feature_cols = [
-        "landslide_trigger",
-        "landslide_category",
-        "landslide_size",
-        "landslide_setting",
-        "location_accuracy",
-        "is_southern_hemisphere",
-        "event_month",
-    ]
-
-    for col in [
-        "landslide_trigger",
-        "landslide_category",
-        "landslide_size",
-        "landslide_setting",
-        "location_accuracy",
-    ]:
-        df_clean[col] = (
-            df_clean[col].fillna("unknown").astype(str).str.lower().str.strip()
-        )
-
-    df_clean["event_month"] = df_clean["event_date"].dt.month.fillna(6).astype(int)
-    df_clean["is_southern_hemisphere"] = (df_clean["latitude"] < 0).astype(int)
-
-    # One-hot encode categoricals
-    X_raw = df_clean[feature_cols]
-    X_encoded = pd.get_dummies(
-        X_raw,
-        columns=[
-            "landslide_trigger",
-            "landslide_category",
-            "landslide_size",
-            "landslide_setting",
-            "location_accuracy",
-        ],
-        drop_first=True,
-    )
+    df_clean = prepare_features(df_clean)
+    X_encoded = encode_features(df_clean)
     y = df_clean["target_fatal"].values
 
     # Time-based split

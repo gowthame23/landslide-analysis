@@ -8,6 +8,16 @@ My separate research project on landslide risk maps (IED-GCN) is in its own repo
 
 The full method details are in [docs/METHODS.md](docs/METHODS.md).
 
+## Website
+
+**Live site:** https://landslide-analysis-gowtham.streamlit.app (no login)
+
+- **Findings:** the main results with charts, a map of every landslide, and what was cleaned first.
+- **Try your own data:** upload a landslide CSV (or press *Use a sample file*). The site runs the same data checks, fills in missing countries from the coordinates, draws charts, and gives every row a death-risk score from the random forest. You can download the cleaned file. Nothing you upload is saved.
+- **How it was done:** the steps, the model and the limits.
+
+The site is in `app/` (Streamlit). Run it on your computer with `streamlit run app/streamlit_app.py`; it opens in your browser.
+
 ## Screenshots
 
 The dashboards open straight from your computer: `dashboard/index.html` and the two map files next to it.
@@ -71,11 +81,10 @@ You need Python 3.12.
 py -3.12 -m venv ..\landslide-venv
 ..\landslide-venv\Scripts\Activate.ps1
 pip install -r requirements-analytics.txt
-python run_all.py
-python -m pytest tests_analytics -v
+python run_all.py --site
 ```
 
-`run_all.py` runs everything: cleaning, the database, statistics, models, dashboards and notebooks. Last run: it finished with no errors, and all 8 tests passed.
+`run_all.py` runs everything: cleaning, the database, statistics, models, dashboards, notebooks and the tests. With `--site` it then opens the website in your browser (leave it out to only run the analysis). Last run: it finished with no errors, and all 16 tests passed (8 for the analysis, 8 for the website).
 
 ## Data and credit
 

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Master Execution Script for Project 1: Geospatial Landslide Risk Intelligence.
-Runs all pipeline stages, SQL analysis, asset generation, documentation rendering,
-and automated test suite, writing raw command output to reports/RUN_LOG.md.
-Exits immediately with a non-zero exit code if any step fails.
+Runs the whole landslide analysis: pipeline, dashboards, SQL, notebooks and tests,
+writing the raw output to reports/RUN_LOG.md. Stops with an error code if any step fails.
+
+    python run_all.py          # everything
+    python run_all.py --site   # everything, then open the website in the browser
 """
 
 import sys
@@ -141,6 +142,16 @@ def main():
     print(
         "================================================================================"
     )
+
+    # python run_all.py --site : open the website in the browser when everything has passed
+    if "--site" in sys.argv[1:]:
+        print("\nStarting the website (press Ctrl+C to stop) ...")
+        sys.exit(
+            subprocess.call(
+                [py_exe, "-m", "streamlit", "run", str(base_dir / "app" / "streamlit_app.py")],
+                cwd=str(base_dir),
+            )
+        )
     sys.exit(0)
 
 

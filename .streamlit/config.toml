@@ -1,0 +1,12 @@
+[server]
+# Uploaded CSVs are read in memory and never saved; keep them small.
+maxUploadSize = 20
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#2563eb"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5f9"
+textColor = "#0f172a"
