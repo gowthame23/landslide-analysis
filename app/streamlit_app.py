@@ -18,7 +18,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 st.set_page_config(page_title="Landslide analysis", page_icon="🌍", layout="wide")
 
+from style import apply_style  # noqa: E402
 from views import GITHUB, page_findings, page_method, page_upload  # noqa: E402
+
+apply_style("#1d4ed8", "#0891b2", "#4f46e5")
 
 pages = [
     st.Page(page_findings, title="Findings", icon="📊", default=True),

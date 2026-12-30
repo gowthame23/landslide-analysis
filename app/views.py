@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from analytics.models import fit_death_model, predict_death_risk  # noqa: E402
+from style import hero, tag  # noqa: E402
 from checks import (  # noqa: E402
     MAX_ROWS,
     OPTIONAL,
@@ -85,18 +86,20 @@ def page_findings():
     rb = m["reporting_bias"]
     sev = m["severity_prediction_model"]
 
-    st.title("Where are landslides really deadly?")
-    st.markdown(
-        "An analysis of **NASA's Global Landslide Catalog**: 11,033 landslides reported around the world "
-        "from 1988 to 2017. Real data, cleaned and checked before any conclusion."
-    )
+    with hero():
+        tag("REAL NASA DATA · 1988-2017")
+        st.title("Where are landslides really deadly?")
+        st.markdown(
+            "An analysis of **NASA's Global Landslide Catalog**: 11,033 landslides reported around the world "
+            "from 1988 to 2017. Real data, cleaned and checked before any conclusion."
+        )
 
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Landslides analysed", f"{m['dataset']['raw_record_count']:,}")
-    c2.metric("Landslides that killed someone", f"{m['casualties']['regime_reported_only']['fatal_events_count']:,}")
-    c3.metric("Missing countries filled in", f"{m['spatial_assignment']['assignment_methods_breakdown']['point_in_polygon']:,}")
-    c4.metric("Death-risk model score (ROC-AUC)", f"{sev['random_forest_ensemble']['roc_auc']:.2f}",
-              help="0.5 is a coin flip, 1.0 is perfect.")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Landslides analysed", f"{m['dataset']['raw_record_count']:,}")
+        c2.metric("Landslides that killed someone", f"{m['casualties']['regime_reported_only']['fatal_events_count']:,}")
+        c3.metric("Missing countries filled in", f"{m['spatial_assignment']['assignment_methods_breakdown']['point_in_polygon']:,}")
+        c4.metric("Death-risk model score (ROC-AUC)", f"{sev['random_forest_ensemble']['roc_auc']:.2f}",
+                  help="0.5 is a coin flip, 1.0 is perfect.")
 
     st.divider()
 
@@ -230,12 +233,14 @@ def page_findings():
 # ---------- page 2: upload ----------
 
 def page_upload():
-    st.title("Try it on your own data")
-    st.markdown(
-        "Upload a CSV of landslides and the site runs the same steps as the analysis: data checks, "
-        "filling in missing countries from the coordinates, charts, and the death-risk model for every row. "
-        "**Nothing you upload is saved.**"
-    )
+    with hero():
+        tag("UPLOAD A CSV · NOTHING IS SAVED")
+        st.title("Try it on your own data")
+        st.markdown(
+            "Upload a CSV of landslides and the site runs the same steps as the analysis: data checks, "
+            "filling in missing countries from the coordinates, charts, and the death-risk model for every row. "
+            "**Nothing you upload is saved.**"
+        )
     with st.expander("What should the file look like?", expanded=False):
         st.markdown(
             f"**Needed:** `{'`, `'.join(REQUIRED)}`.\n\n"
@@ -378,12 +383,14 @@ def page_upload():
 def page_method():
     m = load_metrics()
     sev = m["severity_prediction_model"]
-    st.title("How it was done")
-    st.markdown(
-        "Everything on this site comes from the code in the "
-        f"[GitHub repo]({GITHUB}). One command (`python run_all.py`) rebuilds every number, chart and notebook, "
-        "and runs the tests."
-    )
+    with hero():
+        tag("METHOD · ONE COMMAND REBUILDS EVERYTHING")
+        st.title("How it was done")
+        st.markdown(
+            "Everything on this site comes from the code in the "
+            f"[GitHub repo]({GITHUB}). One command (`python run_all.py`) rebuilds every number, chart and notebook, "
+            "and runs the tests."
+        )
     st.subheader("Steps")
     st.markdown(
         "1. **Load** NASA's Global Landslide Catalog (11,033 rows, public domain).\n"
