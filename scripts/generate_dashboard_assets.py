@@ -350,6 +350,8 @@ One row in `fact_landslides` represents a discrete, georeferenced landslide or m
     </div>
 
     <script>
+      // Hide the chart toolbar: it covered the chart titles
+      Plotly.setPlotConfig({{displayModeBar: false}});
         function switchTab(idx) {{
             document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
             document.querySelectorAll('.page').forEach((p, i) => p.classList.toggle('active', i === idx));
@@ -404,7 +406,7 @@ One row in `fact_landslides` represents a discrete, georeferenced landslide or m
         }}], {{
             title: 'Circular Directional Seasonality Vector (R_bar)',
             polar: {{ radialaxis: {{ visible: true, range: [0, 0.3] }} }},
-            margin: {{ t: 40, b: 40, l: 40, r: 40 }}
+            margin: {{ t: 70, b: 40, l: 40, r: 40 }}
         }}, {{ responsive: true }});
 
         // Render Page 3 Charts
